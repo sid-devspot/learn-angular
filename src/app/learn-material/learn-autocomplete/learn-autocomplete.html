@@ -1,0 +1,152 @@
+
+<div class="lesson-container">
+
+  <!-- Page Heading -->
+  <div class="lesson-header">
+    <span class="lesson-tag">MATERIAL COMPONENTS</span>
+    <h1>Autocomplete</h1>
+    <p>
+      Make text inputs smarter! Display helpful suggestions
+      while users type.
+    </p>
+  </div>
+
+  <!-- Introduction -->
+  <section class="lesson-section">
+    <h2>What is Autocomplete?</h2>
+    <p>
+      Think of autocomplete as a smart text box. As you type,
+      it suggests matching options so you don't have to enter
+      everything manually.
+    </p>
+  </section>
+
+  <!-- Simple Autocomplete -->
+  <section class="example-card">
+    <div class="example-heading">
+      <div>
+        <span class="example-number">01</span>
+        <h2>Simple Autocomplete</h2>
+      </div>
+      <span class="level-tag">Beginner</span>
+    </div>
+
+    <p class="example-description">
+      Start with a text input and connect it to an autocomplete
+      panel containing predefined options.
+    </p>
+
+    <div class="demo-area">
+      <mat-form-field appearance="outline">
+        <mat-label>Choose a framework</mat-label>
+
+        <input
+          matInput
+          placeholder="Start typing..."
+          [matAutocomplete]="simpleAuto"
+        />
+
+        <mat-autocomplete #simpleAuto="matAutocomplete">
+          @for (option of frameworks; track option) {
+            <mat-option [value]="option">
+              {{ option }}
+            </mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+    </div>
+
+    <div class="concept-note">
+      <span class="material-icons">lightbulb</span>
+      <div>
+        <strong>How it works</strong>
+        <p>
+          <code>mat-autocomplete</code> creates the suggestion
+          panel, while <code>mat-option</code> defines each choice.
+          Connect them using <code>[matAutocomplete]</code>.
+        </p>
+      </div>
+    </div>
+
+    <details class="code-details">
+      <summary>View HTML code</summary>
+      <pre><code>{{ simpleExampleCode }}</code></pre>
+    </details>
+  </section>
+
+  <!-- Custom Filtering -->
+  <section class="example-card">
+    <div class="example-heading">
+      <div>
+        <span class="example-number">02</span>
+        <h2>Custom Filtering</h2>
+      </div>
+      <span class="level-tag advanced">Interactive</span>
+    </div>
+
+    <p class="example-description">
+      Want suggestions to change as you type? Use
+      <code>valueChanges</code> to filter matching options.
+    </p>
+
+    <div class="demo-area">
+      <mat-form-field appearance="outline">
+        <mat-label>Search a programming language</mat-label>
+
+        <input
+          matInput
+          placeholder="Try typing Java..."
+          [formControl]="languageControl"
+          [matAutocomplete]="filteredAuto"
+        />
+
+        <mat-autocomplete #filteredAuto="matAutocomplete">
+          @for (option of filteredOptions | async; track option) {
+            <mat-option [value]="option">
+              {{ option }}
+            </mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+    </div>
+
+    <div class="concept-note">
+      <span class="material-icons">tips_and_updates</span>
+      <div>
+        <strong>What's happening behind the scenes?</strong>
+        <ul>
+          <li><code>valueChanges</code> listens to input changes.</li>
+          <li><code>startWith('')</code> provides initial suggestions.</li>
+          <li><code>map()</code> filters matching options.</li>
+          <li><code>async</code> displays the Observable result.</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="code-details">
+      <summary>View TypeScript code</summary>
+      <pre><code>{{ filterExampleCode }}</code></pre>
+    </details>
+  </section>
+
+  <!-- Important Notes -->
+  <section class="lesson-section important-section">
+    <h2>Things to remember</h2>
+
+    <div class="note-item">
+      <span class="material-icons">check_circle</span>
+      Import <code>ReactiveFormsModule</code> for reactive forms.
+    </div>
+
+    <div class="note-item">
+      <span class="material-icons">check_circle</span>
+      You can also use template-driven forms.
+    </div>
+
+    <div class="note-item">
+      <span class="material-icons">check_circle</span>
+      Provide clear filter guidance for accessibility.
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,256 @@
+
+:host {
+  display: block;
+  color: var(--app-text, #24344d);
+}
+
+.lesson-container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.lesson-header {
+  margin-bottom: 24px;
+
+  .lesson-tag {
+    color: #3478ed;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 7px 0;
+  }
+
+  p {
+    color: var(--app-muted, #71819a);
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.7;
+  }
+}
+
+.lesson-section {
+  margin-bottom: 22px;
+
+  h2 {
+    font-size: 17px;
+    margin: 0 0 9px;
+    font-weight: 700;
+  }
+
+  > p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--app-muted, #71819a);
+    margin: 0;
+  }
+}
+
+.example-card {
+  background: var(--app-surface, #fff);
+  border: 1px solid var(--app-border, #e8edf5);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.example-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h2 {
+    font-size: 16px;
+    margin: 0;
+    font-weight: 700;
+  }
+}
+
+.example-number {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  background: #eaf2ff;
+  color: #3478ed;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.level-tag {
+  background: #eaf2ff;
+  color: #3478ed;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+
+  &.advanced {
+    background: #e9f7f0;
+    color: #198754;
+  }
+}
+
+.example-description {
+  color: var(--app-muted, #71819a);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.demo-area {
+  padding: 20px;
+  background: var(--app-bg, #f5f8fd);
+  border: 1px dashed var(--app-border, #dce5f2);
+  border-radius: 8px;
+  margin-bottom: 16px;
+
+  mat-form-field {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+.concept-note {
+  display: flex;
+  gap: 10px;
+  padding: 13px;
+  background: var(--app-bg, #f5f8fd);
+  border-radius: 8px;
+  margin-bottom: 14px;
+
+  > .material-icons {
+    color: #3478ed;
+    font-size: 19px;
+    flex-shrink: 0;
+  }
+
+  strong {
+    font-size: 12px;
+  }
+
+  p,
+  li {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--app-muted, #71819a);
+  }
+
+  p {
+    margin: 5px 0 0;
+  }
+
+  ul {
+    padding-left: 17px;
+    margin: 6px 0 0;
+  }
+}
+
+code {
+  background: var(--app-active, #eaf2ff);
+  color: var(--app-primary, #2868d7);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.code-details {
+  border: 1px solid var(--app-border, #e8edf5);
+  border-radius: 7px;
+  overflow: hidden;
+
+  summary {
+    padding: 11px 13px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--app-primary, #3478ed);
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 15px;
+    margin: 0;
+    background: var(--app-bg, #f5f8fd);
+    border-top: 1px solid var(--app-border, #e8edf5);
+
+    code {
+      padding: 0;
+      background: transparent;
+      color: var(--app-text, #24344d);
+      font-size: 11px;
+      line-height: 1.8;
+      white-space: pre;
+    }
+  }
+}
+
+.important-section {
+  padding: 17px;
+  background: var(--app-surface, #fff);
+  border: 1px solid var(--app-border, #e8edf5);
+  border-radius: 10px;
+
+  h2 {
+    margin-bottom: 13px;
+  }
+}
+
+.note-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--app-muted, #71819a);
+  margin-top: 10px;
+
+  .material-icons {
+    font-size: 17px;
+    color: #269b69;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .lesson-header h1 {
+    font-size: 24px;
+  }
+
+  .example-card {
+    padding: 14px;
+  }
+
+  .example-heading h2 {
+    font-size: 14px;
+  }
+
+  .demo-area {
+    padding: 14px;
+  }
+}
+
+.demo-area {
+  mat-form-field {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  // Material form field text
+  --mat-form-field-outlined-input-text-color: var(--app-text);
+  --mat-form-field-outlined-label-text-color: var(--app-muted);
+  --mat-form-field-outlined-hover-outline-color: var(--app-primary);
+}
